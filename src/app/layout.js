@@ -1,5 +1,9 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import MouseFollower from "@/components/MouseFollower";
+import SmoothScroll from "@/utils/SmoothScroll";
+import 'remixicon/fonts/remixicon.css'
+import Navbar from "@/components/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,7 +26,13 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <SmoothScroll>
+          <MouseFollower></MouseFollower>
+          <Navbar></Navbar>
+          {children}
+        </SmoothScroll>
+      </body>
     </html>
   );
 }
